@@ -1,180 +1,198 @@
 {
-  "name": "tagged-jsx-vscode",
-  "displayName": "Tagged JSX Tools",
-  "description": "Syntax highlighting and language support for JSX tagged template literals.",
-  "publisher": "danielrkling",
-  "repository": {
-    "url": "https://github.com/danielkrling/tagged-jsx"
-  },
-  "version": "0.1.0",
-  "engines": {
-    "vscode": ">=1.70.0"
-  },
-  "categories": [
-    "Programming Languages"
-  ],
-  "keywords": [
-    "jsx",
-    "tagged templates"
-  ],
-  "main": "./dist/extension.js",
-  "browser": "./dist/web/extension.js",
-  "activationEvents": [
-    "onLanguage:javascript",
-    "onLanguage:javascriptreact",
-    "onLanguage:typescript",
-    "onLanguage:typescriptreact"
-  ],
-  "contributes": {
-    "configuration": {
-      "title": "JSX Tagged Templates",
-      "properties": {
-        "tagged-jsx.preferredTag": {
-          "type": "string",
-          "default": "html",
-          "enum": [
-            "html",
-            "jsx"
-          ],
-          "description": "Tag to use when converting fromJSX to tagged template"
-        },
-        "tagged-jsx.customTags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "default": [
-            "html",
-            "jsx"
-          ],
-          "description": "Tags to treat as JSX tagged templates when converting to JSX. As well as format and highlighting support."
-        },
-        "tagged-jsx.useCallbacks": {
-          "type": "boolean",
-          "default": true,
-          "description": "Enable expression transform callbacks (wraps expressions with () => for tagged templates)"
-        },
-        "tagged-jsx.registeredComponents": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "default": [],
-          "description": "Component names to emit as literal tag names in tagged templates instead of ${} expressions. The runtime resolves these from its component registry. Names are matched exactly (e.g. \"Form.Field\", \"Button\")."
-        }
-      }
-    },
-    "languages": [
-      {
-        "id": "jsx-tagged",
-        "extensions": [
-          ".jsxt"
-        ],
-        "aliases": [
-          "JSX Tagged",
-          "jsxt"
-        ]
-      }
-    ],
-    "grammars": [
-      {
-        "injectTo": [
-          "source.js",
-          "source.js.jsx",
-          "source.jsx",
-          "source.ts",
-          "source.tsx",
-          "text.html"
-        ],
-        "scopeName": "text.lit-jsx",
-        "path": "./syntaxes/lit-jsx-generated.json",
-        "embeddedLanguages": {
-          "meta.embedded.block.jsx": "jsx-tagged"
-        }
-      },
-      {
-        "injectTo": [
-          "source.js",
-          "source.js.jsx",
-          "source.jsx",
-          "source.ts",
-          "source.tsx",
-          "text.html"
-        ],
-        "scopeName": "text.lit-jsx.string.injection",
-        "path": "./syntaxes/lit-jsx-string-injection.json",
-        "embeddedLanguages": {
-          "meta.template.expression.ts": "typescript"
-        }
-      },
-      {
-        "language": "jsx-tagged",
-        "scopeName": "text.jsx",
-        "path": "./syntaxes/jsx.json"
-      }
-    ],
-    "formatters": [
-      {
-        "id": "jsx Formatter",
-        "languages": [
-          "javascript",
-          "typescript",
-          "javascriptreact",
-          "typescriptreact"
-        ]
-      }
-    ],
-    "typescriptServerPlugins": [
-      {
-        "name": "@tagged-jsx/ts-plugin"
-      }
-    ],
-    "commands": [
-      {
-        "command": "tagged-jsx.regenerateGrammar",
-        "title": "Tagged JSX: Regenerate Grammar"
-      },
-      {
-        "command": "tagged-jsx.convertToJsx",
-        "title": "Tagged JSX: Convert to jsx tag"
-      },
-      {
-        "command": "tagged-jsx.convertToTagged",
-        "title": "Tagged JSX: Convert to tagged template"
-      },
-      {
-        "command": "tagged-jsx.toggle",
-        "title": "Tagged JSX: Toggle (Smart Convert)"
-      }
-    ],
-    "keybindings": [
-      {
-        "command": "tagged-jsx.toggle",
-        "key": "ctrl+shift+j",
-        "mac": "cmd+shift+j",
-        "when": "editorTextFocus && (editorLangId == 'typescript' || editorLangId == 'typescriptreact' || editorLangId == 'javascript' || editorLangId == 'javascriptreact')"
-      }
-    ]
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/vscode": "^1.70.0",
-    "@vscode/test-web": "^0.0.80",
-    "@vscode/vsce": "^3.6.0",
-    "esbuild": "^0.25.9",
-    "typescript": "^5.0.0",
-    "vitest": "^2.0.0",
-    "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.3.2"
-  },
-  "scripts": {
-    "build:web": "esbuild ./src/extension.web.ts --bundle --format=cjs --outfile=./dist/web/extension.js --external:vscode --platform=browser --minify",
-    "build": "esbuild ./src/extension.ts --bundle --format=cjs --outfile=./dist/extension.js --external:vscode --platform=node --minify",
-    "watch:web": "esbuild ./src/extension.web.ts --bundle --format=cjs --outfile=./dist/web/extension.js --external:vscode --platform=browser --watch",
-    "watch": "esbuild ./src/extension.ts --bundle --format=cjs --outfile=./dist/extension.js --external:vscode --external:prettier --external:@tagged-jsx/prettier-plugin --platform=node --watch",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:web": "npx vscode-test-web --extensionDevelopmentPath=. --browserType=chromium",
-    "sync-ts-plugin": "node sync-packages.mjs"
-  }
+    "name":  "tagged-jsx-vscode",
+    "displayName":  "Tagged JSX Tools",
+    "description":  "Syntax highlighting and language support for JSX tagged template literals.",
+    "publisher":  "danielrkling",
+    "repository":  {
+                       "url":  "https://github.com/danielkrling/tagged-jsx"
+                   },
+    "version":  "0.2.0",
+    "engines":  {
+                    "vscode":  "\u003e=1.70.0"
+                },
+    "categories":  [
+                       "Programming Languages"
+                   ],
+    "keywords":  [
+                     "jsx",
+                     "tagged templates"
+                 ],
+    "main":  "./dist/extension.js",
+    "browser":  "./dist/web/extension.js",
+    "activationEvents":  [
+                             "onLanguage:javascript",
+                             "onLanguage:javascriptreact",
+                             "onLanguage:typescript",
+                             "onLanguage:typescriptreact"
+                         ],
+    "contributes":  {
+                        "configuration":  {
+                                              "title":  "JSX Tagged Templates",
+                                              "properties":  {
+                                                                 "tagged-jsx.preferredTag":  {
+                                                                                                 "type":  "string",
+                                                                                                 "default":  "html",
+                                                                                                 "enum":  [
+                                                                                                              "html",
+                                                                                                              "jsx"
+                                                                                                          ],
+                                                                                                 "description":  "Tag to use when converting fromJSX to tagged template"
+                                                                                             },
+                                                                 "tagged-jsx.customTags":  {
+                                                                                               "type":  "array",
+                                                                                               "items":  {
+                                                                                                             "type":  "string"
+                                                                                                         },
+                                                                                               "default":  [
+                                                                                                               "html",
+                                                                                                               "jsx"
+                                                                                                           ],
+                                                                                               "description":  "Tags to treat as JSX tagged templates when converting to JSX. As well as format and highlighting support."
+                                                                                           },
+                                                                 "tagged-jsx.useCallbacks":  {
+                                                                                                 "type":  "boolean",
+                                                                                                 "default":  true,
+                                                                                                 "description":  "Enable expression transform callbacks (wraps expressions with () =\u003e for tagged templates)"
+                                                                                             },
+                                                                 "tagged-jsx.registeredComponents":  {
+                                                                                                         "type":  "array",
+                                                                                                         "items":  {
+                                                                                                                       "type":  "string"
+                                                                                                                   },
+                                                                                                         "default":  [
+
+                                                                                                                     ],
+                                                                                                         "description":  "Component names to emit as literal tag names in tagged templates instead of ${} expressions. The runtime resolves these from its component registry. Names are matched exactly (e.g. \"Form.Field\", \"Button\")."
+                                                                                                     }
+                                                             }
+                                          },
+                        "languages":  [
+                                          {
+                                              "id":  "jsx-tagged",
+                                              "extensions":  [
+                                                                 ".jsxt"
+                                                             ],
+                                              "aliases":  [
+                                                              "JSX Tagged",
+                                                              "jsxt"
+                                                          ]
+                                          }
+                                      ],
+                        "grammars":  [
+                                         {
+                                             "injectTo":  [
+                                                              "source.js",
+                                                              "source.js.jsx",
+                                                              "source.jsx",
+                                                              "source.ts",
+                                                              "source.tsx",
+                                                              "text.html"
+                                                          ],
+                                             "scopeName":  "text.lit-jsx",
+                                             "path":  "./syntaxes/lit-jsx-generated.json",
+                                             "embeddedLanguages":  {
+                                                                       "meta.embedded.block.jsx":  "jsx-tagged"
+                                                                   }
+                                         },
+                                         {
+                                             "injectTo":  [
+                                                              "source.js",
+                                                              "source.js.jsx",
+                                                              "source.jsx",
+                                                              "source.ts",
+                                                              "source.tsx",
+                                                              "text.html"
+                                                          ],
+                                             "scopeName":  "text.lit-jsx.string.injection",
+                                             "path":  "./syntaxes/lit-jsx-string-injection.json",
+                                             "embeddedLanguages":  {
+                                                                       "meta.template.expression.ts":  "typescript"
+                                                                   }
+                                         },
+                                         {
+                                             "language":  "jsx-tagged",
+                                             "scopeName":  "text.jsx",
+                                             "path":  "./syntaxes/jsx.json"
+                                         }
+                                     ],
+                        "formatters":  [
+                                           {
+                                               "id":  "jsx Formatter",
+                                               "languages":  [
+                                                                 "javascript",
+                                                                 "typescript",
+                                                                 "javascriptreact",
+                                                                 "typescriptreact"
+                                                             ]
+                                           }
+                                       ],
+                        "typescriptServerPlugins":  [
+                                                        {
+                                                            "name":  "@tagged-jsx/ts-plugin"
+                                                        }
+                                                    ],
+                        "commands":  [
+                                         {
+                                             "command":  "tagged-jsx.regenerateGrammar",
+                                             "title":  "Tagged JSX: Regenerate Grammar"
+                                         },
+                                         {
+                                             "command":  "tagged-jsx.convertToJsx",
+                                             "title":  "Tagged JSX: Convert to jsx tag"
+                                         },
+                                         {
+                                             "command":  "tagged-jsx.convertToTagged",
+                                             "title":  "Tagged JSX: Convert to tagged template"
+                                         },
+                                         {
+                                             "command":  "tagged-jsx.toggle",
+                                             "title":  "Tagged JSX: Toggle (Smart Convert)"
+                                         },
+                                         {
+                                             "command":  "tagged-jsx.toggleComment",
+                                             "title":  "Tagged JSX: Toggle Comment"
+                                         }
+                                     ],
+                        "keybindings":  [
+                                            {
+                                                "command":  "tagged-jsx.toggle",
+                                                "key":  "ctrl+shift+j",
+                                                "mac":  "cmd+shift+j",
+                                                "when":  "editorTextFocus \u0026\u0026 (editorLangId == \u0027typescript\u0027 || editorLangId == \u0027typescriptreact\u0027 || editorLangId == \u0027javascript\u0027 || editorLangId == \u0027javascriptreact\u0027)"
+                                            },
+                                            {
+                                                "command":  "tagged-jsx.toggleComment",
+                                                "key":  "ctrl+shift+/",
+                                                "mac":  "cmd+shift+/",
+                                                "when":  "editorTextFocus \u0026\u0026 (editorLangId == \u0027typescript\u0027 || editorLangId == \u0027typescriptreact\u0027 || editorLangId == \u0027javascript\u0027 || editorLangId == \u0027javascriptreact\u0027)"
+                                            },
+                                            {
+                                                "command":  "tagged-jsx.toggleComment",
+                                                "key":  "ctrl+/",
+                                                "mac":  "cmd+/",
+                                                "when":  "taggedJsx.inTemplate \u0026\u0026 editorTextFocus \u0026\u0026 !editorReadonly"
+                                            }
+                                        ]
+                    },
+    "devDependencies":  {
+                            "@types/node":  "^22.0.0",
+                            "@types/vscode":  "^1.70.0",
+                            "@vscode/test-web":  "^0.0.80",
+                            "@vscode/vsce":  "^3.6.0",
+                            "esbuild":  "^0.25.9",
+                            "typescript":  "^5.0.0",
+                            "vitest":  "^2.0.0",
+                            "vscode-oniguruma":  "^2.0.1",
+                            "vscode-textmate":  "^9.3.2"
+                        },
+    "scripts":  {
+                    "build:web":  "node ./scripts/build.mjs --web-only",
+                    "build":  "node ./scripts/build.mjs",
+                    "watch:web":  "node ./scripts/build.mjs --watch --web-only",
+                    "watch":  "node ./scripts/build.mjs --watch",
+                    "test":  "vitest run",
+                    "test:watch":  "vitest",
+                    "test:web":  "npx vscode-test-web --extensionDevelopmentPath=. --browserType=chromium",
+                    "sync-ts-plugin":  "node sync-packages.mjs"
+                }
 }

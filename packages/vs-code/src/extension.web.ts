@@ -9,6 +9,7 @@ import prettier from "prettier/standalone";
 import { createPlugin } from "@tagged-jsx/prettier-plugin/web";
 import parserTypescript from "prettier/plugins/typescript";
 import parserBabel from "prettier/plugins/babel";
+import { registerToggleComment } from "./toggle-comment-command";
 
 let outputChannel: vscode.OutputChannel;
 
@@ -88,6 +89,8 @@ async function resolvePrettierConfigFromFile(document: vscode.TextDocument): Pro
 export async function activate(context: vscode.ExtensionContext) {
   outputChannel = vscode.window.createOutputChannel("Tagged JSX Tools (Web)");
   context.subscriptions.push(outputChannel);
+
+  registerToggleComment(context);
 
   function getTransformers() {
     const config = vscode.workspace.getConfiguration("tagged-jsx");

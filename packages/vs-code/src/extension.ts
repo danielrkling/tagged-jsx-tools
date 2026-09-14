@@ -1,6 +1,7 @@
 import { createExpressionTransformCallbacks, createJsxTransformer, createTaggedTransformer } from "@tagged-jsx/transform";
 import { createPlugin } from "@tagged-jsx/prettier-plugin";
 import { generateGrammar } from "./generate-grammar";
+import { registerToggleComment } from "./toggle-comment-command";
 import vscode from "vscode";
 import ts from "typescript";
 
@@ -142,6 +143,8 @@ class TaggedJsxFormatter implements vscode.DocumentFormattingEditProvider {
 export async function activate(context: vscode.ExtensionContext) {
   outputChannel = vscode.window.createOutputChannel("Tagged JSX Templates");
   context.subscriptions.push(outputChannel);
+
+  registerToggleComment(context);
 
   const grammarPath = context.extensionPath + "/syntaxes/" + GRAMMAR_FILENAME;
   

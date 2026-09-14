@@ -222,6 +222,7 @@ export const parse = (tokens: Token[], rawStrings?: string[]): RootNode => {
 
         // Handle Closing Tag: </name>
         if (nextToken.type === SLASH_TOKEN) {
+          const slashToken = nextToken;
           pos++;
           while (tokens[pos]?.type === WHITESPACE_TOKEN) pos++;
           const nameToken = tokens[pos];
@@ -238,6 +239,12 @@ export const parse = (tokens: Token[], rawStrings?: string[]): RootNode => {
               (nameToken?.type === EXPRESSION_TOKEN &&
                 typeof currentParent.name === "number"))
           ) {
+            currentParent.tokens.closeTag = {
+              open: token,
+              slash: slashToken,
+              name: nameToken as TagNameToken | ExpressionToken,
+              close: closeToken as CloseTagToken,
+            };
             stack.pop();
             pos++;
             continue;

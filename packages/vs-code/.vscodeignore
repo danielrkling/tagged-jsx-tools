@@ -3,11 +3,14 @@
 !dist/**
 !syntaxes/**
 !LICENSE
+!README.md
 !.vscodeignore
-node_modules/**
-**/node_modules/**
+node_modules/*
+!node_modules/@tagged-jsx
 **/*.map
 **/coverage/**
 src/**
 tests/**
 test/**
+scripts/**
+dist/*.vsix
